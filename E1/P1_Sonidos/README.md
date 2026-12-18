@@ -1,26 +1,16 @@
-# Demo P1 · Sonidos: SoundPool y MediaPlayer
+# UD3 · E1 · Botonera de sonidos
 
-Sesión 1 (01/12).
+## Niveles completados
+- [x] **Nivel 1:** Tres botones de 80dp con `efecto_beep`, `efecto_boing` y `efecto_tambor` usando un único `SoundPool`.
+- [x] **Nivel 2:** Botón Play/Pausa con `pista2.mp3` en bucle (`setLooping(true)`), `SeekBar` de volumen (0–100) y porcentaje en pantalla.
+- [x] **Reto:** `SeekBar` de velocidad (0.5x a 2.0x), interruptor «Silencio» global y ciclo de vida `onStart()`/`onStop()` verificado en Logcat.
 
-Tres efectos cortos con **SoundPool** y una pista de música con **MediaPlayer** (play, pausa y stop).
+## ¿Qué hace `setMaxStreams()`?
+`setMaxStreams(n)` define el número máximo de canales (streams) de audio que el `SoundPool` puede reproducir **simultáneamente**. Al configurarlo en `4`, los efectos pueden solaparse cuando se pulsan los botones muy seguido. Si se supera ese límite, el sistema detiene el sonido más antiguo o el de menor prioridad para reproducir el nuevo.
 
-## Cómo probarlo
+## Captura
+![Captura E1](captura_e1.png)
 
-1. Abrir la carpeta en Android Studio (File › Open) y ejecutar **app**.
-2. Pulsar los tres efectos varias veces seguidas: se solapan (máx. 4 a la vez).
-3. Play › Pausa › Play continúa; Stop › Play empieza desde el principio.
-
-## Qué remarcar
-
-- SoundPool carga en memoria y suena al instante: ideal para efectos de menos de unos segundos.
-- MediaPlayer va leyendo el archivo: ideal para música y pistas largas.
-- La carga de SoundPool es asíncrona: `setOnLoadCompleteListener` avisa cuando cada efecto está listo.
-- `release()` en `onDestroy()`: el audio usa recursos nativos que el recolector de basura no libera.
-- Logcat con el filtro `tag:P1` muestra cada paso.
-
-## Fuentes oficiales
-
-- [Android Developers · MediaPlayer overview](https://developer.android.com/media/platform/mediaplayer)
-- [Android Developers · SoundPool (referencia)](https://developer.android.com/reference/android/media/SoundPool)
-- [Android Developers · AudioAttributes (referencia)](https://developer.android.com/reference/android/media/AudioAttributes)
-- [Android Developers · Formatos multimedia admitidos](https://developer.android.com/media/platform/supported-formats)
+## Logcat (`onStart` / `onStop`)
+```text
+(Pega aquí las 4 líneas de Logcat cuando sales y vuelves a entrar a la app)
