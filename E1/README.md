@@ -11,6 +11,3 @@
 ## Captura
 ![Captura E1](captura_e1.png)
 
-## Logcat (`onStart` / `onStop`)
-```text
-(Pega aquí las 4 líneas de Logcat cuando sales y vuelves a entrar a la app)
